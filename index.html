@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IAM Control Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 2.5 20 6v6.2c0 4.8-3.3 8.1-8 9.3-4.7-1.2-8-4.5-8-9.3V6l8-3.5Z" />
+              <path d="M9.2 12.2 11 14l4-4.5" />
+            </svg>
+          </div>
+          <div>
+            <strong>IAM Control</strong>
+            <span>Access Gateway</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Основные разделы">
+          <button class="nav-button active" data-view="sso">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M15 7a3 3 0 1 0-2.8 4H5l-2 2 2 2 2-2 2 2 2-2h1.2A3 3 0 1 0 15 7Z" />
+                <path d="M17 10h.01" />
+              </svg>
+            </span>
+            <span>SSO-шлюз</span>
+          </button>
+          <button class="nav-button" data-view="corpapp">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 21h8" />
+                <path d="M12 18v3" />
+              </svg>
+            </span>
+            <span>CorpApp.exe</span>
+          </button>
+          <button class="nav-button" data-view="admin">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3 4 6.5V12c0 4.5 3 7.5 8 9 5-1.5 8-4.5 8-9V6.5L12 3Z" />
+                <path d="M8.5 12.5 11 15l4.5-5" />
+              </svg>
+            </span>
+            <span>Админ-консоль</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="icon-button" id="resetDemo" title="Сбросить демонстрационные данные" aria-label="Сбросить демонстрационные данные">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" />
+            </svg>
+          </button>
+          <button class="icon-button" id="logoutButton" title="Завершить сессию" aria-label="Завершить сессию">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Централизованный контроль доступа</p>
+            <h1 id="pageTitle">SSO-шлюз IAM</h1>
+          </div>
+          <div class="session-strip" id="sessionStrip"></div>
+        </header>
+
+        <section class="view active" id="view-sso" aria-labelledby="ssoTitle">
+          <div class="sso-grid">
+            <form class="login-panel" id="loginForm">
+              <div class="section-heading">
+                <p class="eyebrow">OAuth 2.0 PKCE</p>
+                <h2 id="ssoTitle">Единый вход</h2>
+              </div>
+
+              <label class="field">
+                <span>Учетная запись</span>
+                <select id="identitySelect"></select>
+              </label>
+
+              <label class="field">
+                <span>Пароль</span>
+                <input id="passwordInput" type="password" value="demo-password" autocomplete="current-password" />
+              </label>
+
+              <label class="field">
+                <span>OTP-код</span>
+                <input id="otpInput" type="text" value="428913" inputmode="numeric" />
+              </label>
+
+              <label class="field">
+                <span>Клиентское приложение</span>
+                <select id="clientSelect">
+                  <option value="corpapp">CorpApp.exe</option>
+                  <option value="finance">FinanceDesk.exe</option>
+                  <option value="reports">ReportStudio.exe</option>
+                </select>
+              </label>
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14c0 1.1-.9 2-2 2h-4" />
+                    <path d="M10 17l5-5-5-5" />
+                    <path d="M15 12H3" />
+                  </svg>
+                  <span>Войти через IAM</span>
+                </button>
+                <button class="ghost-button" type="button" id="openCorpApp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="14" rx="2" />
+                    <path d="M8 21h8" />
+                    <path d="M12 18v3" />
+                  </svg>
+                  <span>Открыть CorpApp</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="pkce-panel">
+              <div class="section-heading">
+                <p class="eyebrow">Трассировка</p>
+                <h2>Обмен авторизационным кодом</h2>
+              </div>
+              <div class="flow-board" id="flowBoard"></div>
+              <div class="token-inspector" id="tokenInspector"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-corpapp" aria-labelledby="corpTitle">
+          <div class="corp-window" id="corpWindow">
+            <div class="window-bar">
+              <div class="traffic">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <strong>CorpApp.exe</strong>
+              <span id="corpWindowStatus">Требуется авторизация</span>
+            </div>
+            <div id="corpAppContent"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-admin" aria-labelledby="adminTitle">
+          <div class="admin-layout">
+            <div class="admin-head">
+              <div>
+                <p class="eyebrow">Policy Decision Point</p>
+                <h2 id="adminTitle">Консоль администратора ИБ</h2>
+              </div>
+              <div class="admin-tabs" role="tablist" aria-label="Разделы консоли">
+                <button class="tab-button active" data-tab="users" role="tab">Пользователи</button>
+                <button class="tab-button" data-tab="matrix" role="tab">Матрица</button>
+                <button class="tab-button" data-tab="sessions" role="tab">Сессии</button>
+                <button class="tab-button" data-tab="requests" role="tab">Заявки</button>
+                <button class="tab-button" data-tab="audit" role="tab">Аудит</button>
+              </div>
+            </div>
+            <div id="adminContent"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
